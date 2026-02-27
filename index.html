@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JP | HACKER ÉTICO - AUDITORIA PROFISSIONAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --green: #00ff41; --red: #ff3e3e; --orange: #ff6600; --bg: #050505; }
+        body { background-color: var(--bg); color: #ccc; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 0; }
+        
+        /* Header Matrix */
+        .header { background: #000; padding: 50px 20px; text-align: center; border-bottom: 2px solid var(--green); }
+        .header h1 { color: var(--green); font-size: 2.5rem; letter-spacing: 5px; text-shadow: 0 0 15px var(--green); }
+
+        .container { max-width: 1100px; margin: 20px auto; background: #111; padding: 30px; border-radius: 10px; border: 1px solid #222; }
+
+        /* Sistema de Abas */
+        .tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid #333; margin-bottom: 30px; }
+        .tab-btn { background: none; border: none; color: #666; padding: 15px 20px; cursor: pointer; font-size: 1rem; font-weight: bold; flex: 1; transition: 0.3s; }
+        .tab-btn.active { color: var(--green); border-bottom: 3px solid var(--green); background: rgba(0,255,65,0.05); }
+
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Estilo das Seções */
+        h2 { color: var(--green); border-left: 5px solid var(--green); padding-left: 15px; margin-top: 30px; }
+        .card { background: #1a1a1a; padding: 20px; border-radius: 8px; border: 1px solid #333; margin: 20px 0; }
+        .price-list { list-style: none; padding: 0; }
+        .price-item { display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid #222; font-size: 1.1rem; }
+        .price-val { color: var(--orange); font-weight: bold; }
+
+        /* Gráficos */
+        .chart-container { background: #000; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #222; }
+
+        /* Botão Flutuante */
+        .wa-btn { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: #fff; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(0,255,0,0.4); z-index: 1000; }
+        .wa-btn:hover { background: #fff; color: #25d366; transform: scale(1.05); }
+
+        @media (max-width: 600px) { .tab-btn { font-size: 0.8rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>JP_HACKER_ETICO.SYS</h1>
+        <p>AUDITORIA DE REDES & ENGENHARIA DE SOFTWARE</p>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'risco')">01. O PERIGO</button>
+            <button class="tab-btn" onclick="openTab(event, 'tecnica')">02. VULNERABILIDADES</button>
+            <button class="tab-btn" onclick="openTab(event, 'servicos')">03. SERVIÇOS & VALORES</button>
+            <button class="tab-btn" onclick="openTab(event, 'sobre')">04. QUEM É JP?</button>
+        </div>
+
+        <div id="risco" class="tab-content active">
+            <h2>Sua Segurança é uma Ilusão?</h2>
+            <p>Milhares de câmeras Wi-Fi no Brasil são vulneráveis a ataques de desautenticação. Em segundos, um invasor pode "congelar" seu monitoramento.</p>
+            <div class="chart-container">
+                <canvas id="perigoChart"></canvas>
+            </div>
+            <p>Se as câmeras não gravam, o seguro não paga e a justiça não tem provas. A blindagem digital não é gasto, é proteção de patrimônio.</p>
+        </div>
+
+        <div id="tecnica" class="tab-content">
+            <h2>Como Hackers Exploram sua Rede</h2>
+            <div class="card">
+                <strong>1. Sniffing & Recon:</strong> Identificação de dispositivos ocultos via rádio.
+                <br><strong>2. Deauth Attack:</strong> Queda forçada de conexão em câmeras e alarmes.
+                <br><strong>3. Handshake Capture:</strong> Roubo da senha criptografada do Wi-Fi.
+                <br><strong>4. Shodan Exposure:</strong> Seu IP pode estar aberto para o mundo todo.
+            </div>
+            <div class="chart-container">
+                <canvas id="tecnicaChart"></canvas>
+            </div>
+        </div>
+
+        <div id="servicos" class="tab-content">
+            <h2>Tabela de Serviços Profissionais (2026)</h2>
+            <ul class="price-list">
+                <li class="price-item"><span>🛡️ Auditoria Física de Câmeras (M5Stack)</span> <span class="price-val">R$ 120,00</span></li>
+                <li class="price-item"><span>📡 Pentest Wireless (Teste de Invasão)</span> <span class="price-val">R$ 250,00</span></li>
+                <li class="price-item"><span>🔒 Blindagem de Rede (WPA3/VLAN)</span> <span class="price-val">R$ 350,00</span></li>
+                <li class="price-item"><span>🔍 Varredura de Privacidade (Airbnb)</span> <span class="price-val">R$ 150,00</span></li>
+                <li class="price-item"><span>🧹 Limpeza de Intrusos no Wi-Fi</span> <span class="price-val">R$ 80,00</span></li>
+                <li class="price-item"><span>🌐 Consultoria Shodan (Exposição Global)</span> <span class="price-val">R$ 150,00</span></li>
+            </ul>
+            <p>*Valores base para Catanduva e região. Consulte taxas para outras localidades.</p>
+        </div>
+
+        <div id="sobre" class="tab-content">
+            <h2>João Pedro | Auditor de Segurança</h2>
+            <p>Estudante de <strong>Engenharia de Software</strong> (4º Semestre). Especialista em segurança ofensiva e análise de dispositivos IoT utilizando hardware avançado como o <strong>M5StickC PLUS2</strong>.</p>
+            <div class="card">
+                "Minha missão é encontrar a falha antes que o criminoso a encontre. Segurança não é um produto, é um processo técnico constante."
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/5564999733040?text=Olá%20JP,%20vi%20seu%20site.%20Quero%20falar%20com%20o%20hacker%20para%20uma%20auditoria." class="wa-btn">
+        <i class="fab fa-whatsapp"></i> FALAR COM O HACKER
+    </a>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; tabcontent[i].classList.remove("active"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+
+        // Gráficos
+        new Chart(document.getElementById('perigoChart'), {
+            type: 'doughnut',
+            data: { labels: ['Vulnerável', 'Seguro'], datasets: [{ data: [85, 15], backgroundColor: ['#ff3e3e', '#00ff41'], borderWidth: 0 }] },
+            options: { plugins: { legend: { labels: { color: '#fff' } } } }
+        });
+
+        new Chart(document.getElementById('tecnicaChart'), {
+            type: 'bar',
+            data: { labels: ['Câmeras', 'Roteadores', 'Smart TVs', 'IoT'], datasets: [{ label: '% de Sucesso em Ataques s/ Blindagem', data: [90, 75, 60, 95], backgroundColor: '#ff6600' }] },
+            options: { scales: { y: { ticks: { color: '#fff' } }, x: { ticks: { color: '#fff' } } } }
+        });
+    </script>
+</body>
+</html>
